@@ -103,10 +103,8 @@ fn part2(input: &str) -> usize {
 }
 
 fn main() {
-    //let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../inputs/day02.txt");
-    //let input = fs::read_to_string(path).expect("couldn't read input");
-    //let instrs = parse(&input);
-    let input = fs::read_to_string("../inputs/day02.txt").expect("couldn't read inputs/day02.txt");
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../inputs/day02.txt");
+    let input = fs::read_to_string(path).expect("couldn't read inputs/day02.txt");
 
     println!("Part 1: Total distance {}", part1(&input));
     println!("Part 2: Maximum distance {}", part2(&input));
