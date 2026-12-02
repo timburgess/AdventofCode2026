@@ -1,8 +1,13 @@
 use std::fs;
 use std::collections::HashMap;
 
-// From a series of numbers, find the three most common numbers (and multiply them by each other)
-// from the same series, find the three least common and multiply them
+/*
+  AoC Day 1
+
+ From a series of numbers, find the three most common numbers and the
+ three least common numbers (from the same series).
+
+*/
 
 fn main() {
     let input = fs::read_to_string("../inputs/day01.txt").expect("couldn't read inputs/day01.txt");
@@ -16,7 +21,7 @@ fn main() {
         *count += 1;
     }
 
-    // transform hasmap to vector, then sort based on value
+    // transform hashmap to vector, then sort based on value
     let mut entries: Vec<_> = freq_map.into_iter().collect();
     entries.sort_by(|a, b| b.1.cmp(&a.1));
 
