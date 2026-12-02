@@ -38,7 +38,7 @@ use std::fs;
 */
 
 fn main() {
-    let input = fs::read_to_string("../inputs/day02.txt").expect("couldn't read inputs/day02.txt");
+    let input = fs::read_to_string("../../inputs/day02.txt").expect("couldn't read inputs/day02.txt");
 
     let mut pos = 'r';
     let mut total = 0;
