@@ -47,7 +47,7 @@ use std::fs;
   We know the robot starts at a red waypoint, and then going to a waypoint of the same color
   produces a distance of 6. So firstly, order all red 'r' instructions to the front of the
   sequence.
- 
+
   From the last red waypoint, then go to all violet waypoints.
   Then all blue waypoints.
   Then all green waypoints, then yellow and then orange.
@@ -56,7 +56,6 @@ use std::fs;
   And feed the instructions to the part 1 code.
 
 */
-
 
 // implemented as a lookup table
 fn color_index(c: char) -> usize {
@@ -73,7 +72,9 @@ fn color_index(c: char) -> usize {
 
 fn distance(current: char, next: char) -> usize {
     // always a distance of 6 to the next waypoint of the same color
-    if current == next { return 6 }
+    if current == next {
+        return 6;
+    }
 
     let from = color_index(current);
     let to = color_index(next);
@@ -81,7 +82,6 @@ fn distance(current: char, next: char) -> usize {
 }
 
 fn part1(instructions: &str) -> usize {
-
     let mut pos = 'r';
     let mut total = 0;
 
@@ -94,12 +94,12 @@ fn part1(instructions: &str) -> usize {
 }
 
 fn part2(input: &str) -> usize {
-  let mut instrs: Vec<char> = input.trim().chars().collect();
-  instrs.sort_by_key(|&c| (6 - color_index(c)) % 6); // r, v, b, g, y, o
+    let mut instrs: Vec<char> = input.trim().chars().collect();
+    instrs.sort_by_key(|&c| (6 - color_index(c)) % 6); // r, v, b, g, y, o
 
-  // pass to distance calc
-  let max: String = instrs.into_iter().collect();
-  part1(&max)
+    // pass to distance calc
+    let max: String = instrs.into_iter().collect();
+    part1(&max)
 }
 
 fn main() {
@@ -109,11 +109,3 @@ fn main() {
     println!("Part 1: Total distance {}", part1(&input));
     println!("Part 2: Maximum distance {}", part2(&input));
 }
-
-
-
-
-
-
-
-
